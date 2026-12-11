@@ -7,7 +7,7 @@ const products = [
     price: 89.9,
     badge: "Mais amado",
     rating: "4.9",
-    image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=80",
+    image: "images/teddy.svg",
     imageAlt: "Ursinho de pelúcia marrom",
   },
   {
@@ -18,7 +18,7 @@ const products = [
     price: 74.9,
     badge: "Novidade",
     rating: "5.0",
-    image: "https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=700&q=80",
+    image: "images/capybara.svg",
     imageAlt: "Pelúcia de capivara",
   },
   {
@@ -29,7 +29,7 @@ const products = [
     price: 69.9,
     badge: "",
     rating: "4.8",
-    image: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=700&q=80",
+    image: "images/bunny.svg",
     imageAlt: "Coelhinha de pelúcia",
   },
   {
@@ -40,7 +40,7 @@ const products = [
     price: 99.9,
     badge: "Presente perfeito",
     rating: "4.9",
-    image: "https://images.unsplash.com/photo-1562040506-a9b32cb51b94?auto=format&fit=crop&w=700&q=80",
+    image: "images/bear-gift.svg",
     imageAlt: "Ursinha de pelúcia para presentear",
   },
   {
@@ -51,7 +51,7 @@ const products = [
     price: 79.9,
     badge: "",
     rating: "4.9",
-    image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80",
+    image: "images/puppy.svg",
     imageAlt: "Cachorrinho fofo",
   },
   {
@@ -62,7 +62,7 @@ const products = [
     price: 84.9,
     badge: "",
     rating: "4.8",
-    image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=80",
+    image: "images/kitty.svg",
     imageAlt: "Gatinho fofo para dar de presente",
   },
   {
@@ -73,7 +73,7 @@ const products = [
     price: 129.9,
     badge: "Tamanho abraço",
     rating: "5.0",
-    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80",
+    image: "images/big-bear.svg",
     imageAlt: "Ursinho de pelúcia macio",
   },
   {
@@ -84,7 +84,7 @@ const products = [
     price: 94.9,
     badge: "",
     rating: "4.9",
-    image: "https://images.unsplash.com/photo-1535930749574-1399327ce78f?auto=format&fit=crop&w=700&q=80",
+    image: "images/elephant.svg",
     imageAlt: "Elefantinho de pelúcia",
   },
 ];
@@ -102,6 +102,7 @@ const toast = document.querySelector("#toast");
 
 let activeCategory = "todos";
 let cart = loadCart();
+let shippingCost = null;
 let toastTimeout;
 
 function loadCart() {
@@ -202,6 +203,63 @@ function renderCart() {
   document.querySelector("#cart-subtotal").textContent = money.format(total);
 }
 
+function renderOrderSummary() {
+  const subtotal = cart.reduce((sum, item) => {
+    const product = products.find((entry) => entry.id === item.id);
+    return sum + product.price * item.quantity;
+  }, 0);
+
+  document.querySelector("#summary-items").innerHTML = cart
+    .map((item) => {
+      const product = products.find((entry) => entry.id === item.id);
+      return `
+        <div class="summary-item">
+          <img src="${product.image}" alt="" />
+          <span>${product.name}<small>Qtd. ${item.quantity}</small></span>
+          <strong>${money.format(product.price * item.quantity)}</strong>
+        </div>`;
+    })
+    .join("");
+  document.querySelector("#summary-subtotal").textContent = money.format(subtotal);
+  updateOrderTotal();
+}
+
+function updateOrderTotal() {
+  const subtotal = cart.reduce((sum, item) => {
+    const product = products.find((entry) => entry.id === item.id);
+    return sum + product.price * item.quantity;
+  }, 0);
+  document.querySelector("#summary-shipping").textContent =
+    shippingCost === null ? "A calcular" : money.format(shippingCost);
+  document.querySelector("#summary-total").textContent = money.format(
+    subtotal + (shippingCost ?? 0),
+  );
+}
+
+function openCheckout() {
+  shippingCost = null;
+  document.querySelector("#checkout-form").reset();
+  document.querySelector("#shipping-options").hidden = true;
+  document.querySelector("#shipping-message").textContent =
+    "Informe seu CEP para ver as opções de entrega.";
+  document.querySelector("#checkout-content").hidden = false;
+  document.querySelector("#checkout-confirmation").hidden = true;
+  document.querySelector(".checkout-progress").hidden = false;
+  renderOrderSummary();
+  cartOverlay.hidden = true;
+  document.querySelector("#checkout-overlay").hidden = false;
+  document.body.classList.remove("cart-open");
+  document.body.classList.add("checkout-open");
+  document.querySelector("#postal-code").focus();
+}
+
+function closeCheckout(returnToCart = true) {
+  document.querySelector("#checkout-overlay").hidden = true;
+  document.body.classList.remove("checkout-open");
+  if (returnToCart) setCartOpen(true);
+  else setCartOpen(false);
+}
+
 function addToCart(productId) {
   const existingItem = cart.find((item) => item.id === productId);
   if (existingItem) existingItem.quantity += 1;
@@ -274,8 +332,49 @@ document.querySelector("#open-cart").addEventListener("click", () => setCartOpen
 document.querySelector("#close-cart").addEventListener("click", () => setCartOpen(false));
 document.querySelector("#close-cart-backdrop").addEventListener("click", () => setCartOpen(false));
 document.querySelector("#continue-shopping").addEventListener("click", () => setCartOpen(false));
-document.querySelector("#checkout-button").addEventListener("click", () => {
-  showToast("Em breve: finalização de compra segura! ♡");
+document.querySelector("#checkout-button").addEventListener("click", openCheckout);
+document.querySelector("#calculate-shipping").addEventListener("click", () => {
+  const postalCodeInput = document.querySelector("#postal-code");
+  const postalCode = postalCodeInput.value.replace(/\D/g, "");
+  const message = document.querySelector("#shipping-message");
+  if (postalCode.length !== 8) {
+    message.textContent = "Digite um CEP válido com 8 números para consultar o frete.";
+    postalCodeInput.focus();
+    return;
+  }
+
+  document.querySelector("#shipping-options").hidden = false;
+  document.querySelector('input[name="shipping"][value="14.9"]').checked = true;
+  shippingCost = 14.9;
+  message.textContent = `Opções demonstrativas para o CEP ${postalCode.slice(0, 5)}-${postalCode.slice(5)}.`;
+  updateOrderTotal();
+});
+document.querySelector("#postal-code").addEventListener("input", (event) => {
+  const digits = event.target.value.replace(/\D/g, "").slice(0, 8);
+  event.target.value = digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
+});
+document.querySelector("#shipping-options").addEventListener("change", (event) => {
+  if (event.target.name !== "shipping") return;
+  shippingCost = Number(event.target.value);
+  updateOrderTotal();
+});
+document.querySelector("#checkout-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (shippingCost === null) {
+    document.querySelector("#shipping-message").textContent = "Calcule o frete antes de continuar.";
+    return;
+  }
+  document.querySelector("#checkout-content").hidden = true;
+  document.querySelector(".checkout-progress").hidden = true;
+  document.querySelector("#checkout-confirmation").hidden = false;
+  document.querySelector("#return-to-store").focus();
+});
+document.querySelector("#close-checkout").addEventListener("click", () => closeCheckout());
+document.querySelector("#close-checkout-backdrop").addEventListener("click", () => closeCheckout());
+document.querySelector("#back-to-cart").addEventListener("click", () => closeCheckout());
+document.querySelector("#return-to-store").addEventListener("click", () => closeCheckout(false));
+document.querySelector("#checkout-overlay").addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeCheckout();
 });
 document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
   event.preventDefault();

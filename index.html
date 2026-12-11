@@ -63,7 +63,7 @@
         <div class="hero-art">
           <div class="hero-blob"></div>
           <img
-            src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=1000&q=85"
+            src="images/teddy.svg"
             alt="Ursinho de pelúcia fofo pronto para um abraço"
           />
           <span class="floating-note note-top">feito com carinho <span aria-hidden="true">♡</span></span>
@@ -102,7 +102,7 @@
       <section class="story-section" id="sobre">
         <div class="story-image">
           <img
-            src="https://images.unsplash.com/photo-1562040506-a9b32cb51b94?auto=format&fit=crop&w=1000&q=85"
+            src="images/bear-gift.svg"
             alt="Pelúcia artesanal feita com muito carinho"
             loading="lazy"
           />
@@ -160,6 +160,94 @@
           <button class="primary-button checkout-button" id="checkout-button" type="button">Continuar para entrega <span aria-hidden="true">→</span></button>
         </div>
       </aside>
+    </div>
+
+    <div class="checkout-overlay" id="checkout-overlay" hidden>
+      <button class="overlay-backdrop" id="close-checkout-backdrop" type="button" aria-label="Voltar para a sacola"></button>
+      <section class="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <div class="checkout-header">
+          <div>
+            <button class="checkout-back" id="back-to-cart" type="button">← Voltar à sacola</button>
+            <h2 id="checkout-title">Finalizar pedido</h2>
+          </div>
+          <button class="icon-button" id="close-checkout" type="button" aria-label="Fechar finalização">×</button>
+        </div>
+        <div class="checkout-progress" aria-label="Etapas da compra">
+          <span class="progress-step active"><b>1</b> Entrega</span>
+          <span class="progress-line"></span>
+          <span class="progress-step active"><b>2</b> Pagamento</span>
+        </div>
+        <div class="checkout-columns" id="checkout-content">
+          <form class="checkout-form" id="checkout-form">
+            <section class="checkout-section">
+              <div class="checkout-section-heading">
+                <span class="checkout-step-number">1</span>
+                <div><h3>Onde entregamos?</h3><p>Preencha seus dados para receber seu novo amigo.</p></div>
+              </div>
+              <div class="checkout-fields">
+                <label class="field-full">Nome completo<input name="name" autocomplete="name" placeholder="Como podemos te chamar?" required /></label>
+                <label class="field-full">E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@email.com" required /></label>
+                <div class="postal-code-row">
+                  <label>CEP<input id="postal-code" name="postalCode" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required /></label>
+                  <button class="secondary-button" id="calculate-shipping" type="button">Calcular frete</button>
+                </div>
+                <a class="postal-help" href="https://buscacepinter.correios.com.br/app/" target="_blank" rel="noreferrer">Não sei meu CEP</a>
+                <p class="shipping-message field-full" id="shipping-message" role="status">Informe seu CEP para ver as opções de entrega.</p>
+                <fieldset class="shipping-options field-full" id="shipping-options" hidden>
+                  <legend>Escolha como receber <small>Valores demonstrativos</small></legend>
+                  <label class="shipping-option">
+                    <input type="radio" name="shipping" value="14.9" data-days="5 a 8 dias úteis" required />
+                    <span><strong>Econômico</strong><small>5 a 8 dias úteis</small></span>
+                    <b>R$ 14,90</b>
+                  </label>
+                  <label class="shipping-option">
+                    <input type="radio" name="shipping" value="24.9" data-days="2 a 4 dias úteis" />
+                    <span><strong>Rapidinho</strong><small>2 a 4 dias úteis</small></span>
+                    <b>R$ 24,90</b>
+                  </label>
+                </fieldset>
+                <label class="field-full">Endereço<input name="address" autocomplete="street-address" placeholder="Rua, avenida..." required /></label>
+                <div class="checkout-fields address-fields">
+                  <label>Número<input name="number" placeholder="Nº" required /></label>
+                  <label>Complemento <small>(opcional)</small><input name="complement" placeholder="Apto, bloco..." /></label>
+                  <label>Bairro<input name="neighborhood" autocomplete="address-level3" required /></label>
+                  <label>Cidade<input name="city" autocomplete="address-level2" required /></label>
+                  <label class="state-field">Estado<select name="state" autocomplete="address-level1" required><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></label>
+                </div>
+              </div>
+            </section>
+            <section class="checkout-section payment-section">
+              <div class="checkout-section-heading">
+                <span class="checkout-step-number">2</span>
+                <div><h3>Pagamento</h3><p>Simples, rápido e seguro.</p></div>
+              </div>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="pix" checked />
+                <span class="pix-symbol" aria-hidden="true">⌁</span>
+                <span><strong>Pix</strong><small>Pagamento à vista</small></span>
+                <span class="pix-only">ÚNICA OPÇÃO</span>
+              </label>
+              <p class="pix-note">O QR Code e o código Pix serão gerados com segurança na próxima etapa.</p>
+              <button class="primary-button place-order-button" type="submit">Revisar pedido <span aria-hidden="true">→</span></button>
+              <p class="checkout-demo-note">Prévia da loja: fretes e pagamento ainda não estão conectados a serviços reais.</p>
+            </section>
+          </form>
+          <aside class="order-summary" aria-labelledby="summary-title">
+            <h3 id="summary-title">Resumo do pedido</h3>
+            <div class="summary-items" id="summary-items"></div>
+            <div class="summary-row"><span>Subtotal</span><strong id="summary-subtotal">R$ 0,00</strong></div>
+            <div class="summary-row"><span>Frete</span><strong id="summary-shipping">A calcular</strong></div>
+            <div class="summary-total"><span>Total</span><strong id="summary-total">R$ 0,00</strong></div>
+            <p class="summary-pix"><span aria-hidden="true">⌁</span> Pagamento exclusivo via Pix</p>
+          </aside>
+        </div>
+        <section class="checkout-confirmation" id="checkout-confirmation" hidden>
+          <span class="confirmation-icon" aria-hidden="true">♡</span>
+          <h3>Seu pedido está quase pronto!</h3>
+          <p>Esta é uma prévia da loja. Quando o pagamento estiver integrado, o QR Code Pix e o código “copia e cola” aparecerão nesta etapa.</p>
+          <button class="secondary-button" id="return-to-store" type="button">Voltar à loja</button>
+        </section>
+      </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
