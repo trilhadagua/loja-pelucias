@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Pelúcias macias, presentes cheios de carinho e abraços para todas as idades."
+    />
+    <meta name="theme-color" content="#fffaf5" />
+    <title>Nuvem de Abraços — Pelúcias para amar</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">Um abraço quentinho: frete grátis acima de R$ 199 ✨</div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Nuvem de Abraços, início">
+        <span class="brand-icon" aria-hidden="true">☁</span>
+        <span>Nuvem de <strong>Abraços</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#produtos">Pelúcias</a>
+        <a href="#sobre">Nossa história</a>
+        <a href="#newsletter">Novidades</a>
+      </nav>
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="sr-only">Buscar pelúcias</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="O que procura?" />
+        </label>
+        <button class="cart-button" id="open-cart" type="button" aria-label="Abrir sacola">
+          <span aria-hidden="true">♡</span>
+          <span class="cart-label">Sacola</span>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span aria-hidden="true">✦</span> Feitos para abraçar</span>
+          <h1>Um mundo mais<br />fofo começa com<br /><span>um abraço.</span></h1>
+          <p>Pelúcias macias, sorrisos sinceros e companhia para todos os momentos.</p>
+          <a class="primary-button" href="#produtos">Encontre seu novo amigo <span aria-hidden="true">→</span></a>
+          <div class="happy-customers">
+            <div class="avatar-stack" aria-hidden="true">
+              <span>😊</span><span>🥰</span><span>😄</span>
+            </div>
+            <span><strong>+2.000 abraços</strong><br />entregues com carinho</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-blob"></div>
+          <img
+            src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=1000&q=85"
+            alt="Ursinho de pelúcia fofo pronto para um abraço"
+          />
+          <span class="floating-note note-top">feito com carinho <span aria-hidden="true">♡</span></span>
+          <span class="floating-note note-bottom"><span aria-hidden="true">✦</span> maciez nível nuvem</span>
+          <span class="sparkle sparkle-one" aria-hidden="true">✳</span>
+          <span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Vantagens da loja">
+        <div><span class="benefit-icon">♡</span><span><strong>Abraços de qualidade</strong><small>Materiais supermacios</small></span></div>
+        <div><span class="benefit-icon">♧</span><span><strong>Compra segura</strong><small>Seus dados protegidos</small></span></div>
+        <div><span class="benefit-icon">♧</span><span><strong>Entrega com carinho</strong><small>Para todo o Brasil</small></span></div>
+        <div><span class="benefit-icon">☼</span><span><strong>Feito para durar</strong><small>Amigos para a vida toda</small></span></div>
+      </section>
+
+      <section class="products-section" id="produtos">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Escolhidos a dedo <span aria-hidden="true">✦</span></span>
+            <h2>Encontre seu <span>companheiro</span></h2>
+            <p>Tem um amigo especial esperando para conhecer você.</p>
+          </div>
+          <a class="text-link" href="#produtos">Ver todos <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="category-list" role="group" aria-label="Filtrar por categoria">
+          <button class="category-chip active" type="button" data-category="todos">Todos os fofinhos <span>✦</span></button>
+          <button class="category-chip" type="button" data-category="ursos">Ursinhos</button>
+          <button class="category-chip" type="button" data-category="bichinhos">Bichinhos</button>
+          <button class="category-chip" type="button" data-category="presentes">Presentes</button>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>Nenhum fofinho encontrado. Tente outra busca! ♡</p>
+      </section>
+
+      <section class="story-section" id="sobre">
+        <div class="story-image">
+          <img
+            src="https://images.unsplash.com/photo-1562040506-a9b32cb51b94?auto=format&fit=crop&w=1000&q=85"
+            alt="Pelúcia artesanal feita com muito carinho"
+            loading="lazy"
+          />
+          <span class="story-sticker">Um abraço<br />muda tudo <span aria-hidden="true">♡</span></span>
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">Muito prazer, somos a Nuvem</span>
+          <h2>Pequenos amigos,<br />grandes <span>histórias.</span></h2>
+          <p>Acreditamos que todo mundo merece um abraço quentinho. Por isso, escolhemos cada pelúcia com cuidado para levar conforto, alegria e um tantinho de magia até você.</p>
+          <a class="text-link" href="#produtos">Conheça nossos fofinhos <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="newsletter" id="newsletter">
+        <div>
+          <span class="eyebrow">Cartinhas da Nuvem <span aria-hidden="true">✦</span></span>
+          <h2>Uma dose de fofura<br />na sua caixa de entrada.</h2>
+          <p>Novidades, presentes e um mimo especial na primeira compra.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="sr-only" for="email-input">Seu e-mail</label>
+          <input id="email-input" type="email" placeholder="Seu melhor e-mail" required />
+          <button class="primary-button" type="submit">Quero receber <span aria-hidden="true">→</span></button>
+        </form>
+        <span class="newsletter-cloud cloud-one" aria-hidden="true">☁</span>
+        <span class="newsletter-cloud cloud-two" aria-hidden="true">☁</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#" aria-label="Nuvem de Abraços, início">
+        <span class="brand-icon" aria-hidden="true">☁</span>
+        <span>Nuvem de <strong>Abraços</strong></span>
+      </a>
+      <p>Feito com carinho e muitos abraços. © 2025 Nuvem de Abraços.</p>
+      <a href="mailto:oi@nuvemdeabracos.com.br">Fale com a gente ♡</a>
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay" hidden>
+      <button class="overlay-backdrop" id="close-cart-backdrop" type="button" aria-label="Fechar sacola"></button>
+      <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+          <h2 id="cart-title">Sua sacola <span aria-hidden="true">♡</span></h2>
+          <button class="icon-button" id="close-cart" type="button" aria-label="Fechar sacola">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty">
+          <span aria-hidden="true">☁</span>
+          <p>Sua sacola está esperando<br />um abraço especial.</p>
+          <button class="text-link" id="continue-shopping" type="button">Escolher uma pelúcia →</button>
+        </div>
+        <div class="cart-footer" id="cart-footer" hidden>
+          <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+          <p>Frete calculado na próxima etapa</p>
+          <button class="primary-button checkout-button" id="checkout-button" type="button">Continuar para entrega <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
